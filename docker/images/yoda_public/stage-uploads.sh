@@ -14,9 +14,8 @@ if ! [ -d ./stage ]
 then mkdir ./stage
 fi
 
-cp ../../../roles/yoda_landingpages/files/static/css/bootstrap.min.css stage
-cp ../../../roles/yoda_landingpages/files/static/css/leaflet-1.5.1.css stage
-cp ../../../roles/yoda_landingpages/files/static/js/leaflet-1.5.1.js stage
+cp -r ../../../roles/yoda_landingpages/files/static/ stage
+
 cp ../../../roles/yoda_landingpages/files/themes/uu/index.html stage
 cp ../../../roles/yoda_landingpages/files/themes/uu/css/uu.css stage
 cp ../../../roles/yoda_landingpages/files/themes/uu/img/logo.svg stage

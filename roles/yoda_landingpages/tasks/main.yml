@@ -71,3 +71,6 @@
     - src: 'static/js/download.js'
       dest: '{{ landingpages_root }}/static/js/download.js'
       diff: false
+    - src: 'static/img/licenses/'
+      dest: '{{ landingpages_root }}/static/img/licenses/'
+      diff: false
