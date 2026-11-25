@@ -183,6 +183,9 @@ header .header-title h1 {
 .content .meta span.date {
     font-weight: 700;
 }
+.content .meta img {
+    width: 80px;
+}
 .content .description {
     font-family: 'Open Sans', sans-serif;
     font-weight: 200;

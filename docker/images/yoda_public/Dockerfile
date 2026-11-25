@@ -72,13 +72,16 @@ COPY moai.wsgi /var/www/moai/moai.wsgi
 RUN bash -c "mkdir -p /var/www/landingpages/static/{css,img,js}" && \
     chmod -R 0755 /var/www/landingpages && \
     chown -R yodadeployment:yodadeployment /var/www/landingpages
+
+COPY stage/css/ /var/www/landingpages/static/css/
+COPY stage/img/ /var/www/landingpages/static/img/
+COPY stage/js/ /var/www/landingpages/static/js/
+COPY stage/lib/ /var/www/landingpages/static/lib/
+
 COPY stage/index.html /var/www/landingpages/index.html
-COPY stage/bootstrap.min.css /var/www/landingpages/static/css/bootstrap.min.css
 COPY stage/uu.css /var/www/landingpages/static/css/landingpage.css
 COPY stage/logo.svg /var/www/landingpages/static/img/logo.svg
 COPY stage/logo_footer.svg /var/www/landingpages/static/img/logo_footer.svg
-COPY stage/leaflet-1.5.1.css /var/www/landingpages/static/css/leaflet-1.5.1.css
-COPY stage/leaflet-1.5.1.js /var/www/landingpages/static/js/leaflet-1.5.1.js
 
 RUN cp -Rdp /var/www/landingpages /var/www/landingpages-copy
 
