@@ -43,6 +43,8 @@ RUN apt-get update && \
                     python3-wheel \
                     python3-magic \
                     python3-requests \
+                    python3-jwt \
+                    python3-cryptography \
                     postgresql-client-18 \
                     unixodbc \
                     unixodbc-dev \
