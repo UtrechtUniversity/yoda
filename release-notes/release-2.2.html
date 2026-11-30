@@ -269,7 +269,9 @@
   
 </h3>
     
-<p>-</p>
+<ul>
+  <li><strong>Landing page customization</strong>: improved configuration options for landing page customization</li>
+</ul>
 <h3 id="other-changes">
   
   
@@ -342,8 +344,11 @@ To view what files were changed from the defaults, run <code class="language-pla
     <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">yoda_version</span><span class="pi">:</span> <span class="s">development</span>
 </code></pre></div>    </div>
   </li>
-  <li>If the old configuration contained an iRODS authentication scheme setting, update it to use <code class="language-plaintext highlighter-rouge">pam_password</code>. Example:
-    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">irods_authentication_scheme</span><span class="pi">:</span> <span class="s">pam_password</span>
+  <li>Set the new landing page configurations. Example:
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">landingpage_theme</span><span class="pi">:</span> <span class="s2">"</span><span class="s">uu"</span>
+<span class="na">landingpage_publisher</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Utrecht</span><span class="nv"> </span><span class="s">University"</span>
+<span class="na">landingpage_contact_name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Research</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">management</span><span class="nv"> </span><span class="s">support"</span>
+<span class="na">landingpage_contact_url</span><span class="pi">:</span> <span class="s2">"</span><span class="s">https://www.uu.nl/en/research/research-data-management/contact"</span>
 </code></pre></div>    </div>
   </li>
   <li>
