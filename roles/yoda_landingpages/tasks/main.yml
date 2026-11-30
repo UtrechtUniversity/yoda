@@ -46,7 +46,7 @@
     mode: '0644'
   diff: '{{ item.diff | default(True) }}'
   with_items:
-    - src: 'static/index.html'
+    - src: 'themes/{{ landingpage_theme }}/index.html'
       dest: '{{ landingpages_root }}/index.html'
     - src: 'themes/{{ landingpage_theme }}/css/{{ landingpage_theme }}.css'
       dest: '{{ landingpages_root }}/static/css/landingpage.css'
