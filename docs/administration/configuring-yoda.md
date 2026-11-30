@@ -449,15 +449,15 @@ upload_pub_key               | Yoda public upload public key (base64 encoded)
 yoda_moai_version            | Version of MOAI (the OAI-PMH server) to use. Defaults to the value of `yoda_version`.
 yoda_inbox_authorized_keys   | Path of inbox user SSH authorized keys file (may need to be adjusted if SSH daemon AuthorizedKeysFile setting uses something other than .ssh/authorized_keys)
 
-### Landingpages configuration
+### Landing pages configuration
 
 Variable                 | Description
 -------------------------|--------------------------------
-landingpages_root        | Root of landingpages on server
-landingpage_theme        | Name of landingpage theme
-landingpage_publisher    | Publisher of landingage. Defaults to the value of `datacite_publisher`.
-landingpage_contact_name | Name of landingage contact
-landingpage_contact_url  | URL of landingpage contact
+landingpages_root        | Root of landing pages on server
+landingpage_theme        | Name of landing page theme
+landingpage_publisher    | Publisher of landing page. Defaults to the value of `datacite_publisher`.
+landingpage_contact_name | Name of landing page contact
+landingpage_contact_url  | URL of landing page contact
 
 ### Web statistics configuration
 
