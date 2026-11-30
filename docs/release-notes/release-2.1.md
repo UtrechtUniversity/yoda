@@ -83,7 +83,18 @@ yoda_version: v2.1.4
 irods_authentication_scheme: pam_password
 ```
 
-6. It is recommended to explicitly set the Ansible interpreter path in the `group_vars` (if the Yoda environment servers all
+6. When upgrading from a version older than v2.1.5 to v2.1.5 or newer, make sure that you review the values of the landing page
+   configuration parameters, and update them if needed. Example for a UU environment (these values need to be changed in case of non-UU
+   environments):
+
+```yaml
+landingpage_theme: "uu"
+landingpage_publisher: "Utrecht University"
+landingpage_contact_name: "Research data management support"
+landingpage_contact_url: "https://www.uu.nl/en/research/research-data-management/contact"
+```
+
+7. It is recommended to explicitly set the Ansible interpreter path in the `group_vars` (if the Yoda environment servers all
 have the same Linux distribution) or in the `host_vars` (if they have different Linux distributions) in order to prevent
 problems with Ansible using a different interpreter than expected.
 
@@ -97,31 +108,31 @@ problems with Ansible using a different interpreter than expected.
     ansible_python_interpreter: /usr/bin/python3.12
     ```
 
-7. Install all Ansible collections needed to deploy Yoda:
+8. Install all Ansible collections needed to deploy Yoda:
 ```bash
 ansible-galaxy collection install -r requirements.yml
 ```
 
-8. Run the Ansible playbook in check mode:
+9. Run the Ansible playbook in check mode:
 ```bash
 ansible-playbook -i <path-to-your-environment> playbook.yml --check
 ### EXAMPLE ###
 ansible-playbook -i /environments/development/allinone playbook.yml --check
 ```
 
-9. If the playbook has finished successfully in check mode, run the Ansible playbook normally:
+10. If the playbook has finished successfully in check mode, run the Ansible playbook normally:
 ```bash
 ansible-playbook -i <path-to-your-environment> playbook.yml
 ### EXAMPLE ###
 ansible-playbook -i /environments/development/allinone playbook.yml
 ```
 
-10. Update publication endpoints if there are published packages (DataCite, landingpages and OAI-PMH):
+11. Update publication endpoints if there are published packages (DataCite, landingpages and OAI-PMH):
 ```bash
 irule -r irods_rule_engine_plugin-irods_rule_language-instance -F /etc/irods/yoda-ruleset/tools/update-publications.r
 ```
 
-11. Manually restart Apache on all portal and WebDAV servers,
+12. Manually restart Apache on all portal and WebDAV servers,
 example:
 
     On Ubuntu:
@@ -134,17 +145,17 @@ example:
     sudo systemctl restart httpd
     ```
 
-12. Manually restart the portal application on all portal servers
+13. Manually restart the portal application on all portal servers
 ```bash
 sudo touch /var/www/yoda/yoda.wsgi /var/www/yoda/yoda_debug.wsgi
 ```
 
-13. If there are SRAM groups on the system that need to be migrated to non-SRAM groups, run the migration script. Example:
+14. If there are SRAM groups on the system that need to be migrated to non-SRAM groups, run the migration script. Example:
 ```yaml
 python3 /etc/irods/yoda-ruleset/tools/sram/sram-migration-script.py -t non-sram -l -f list-of-sram-groups.csv
 ```
 
-14. If SRAM is enabled, re-enable the SRAM syncs. Example:
+15. If SRAM is enabled, re-enable the SRAM syncs. Example:
 ```yaml
 sram_auto_external_users_co_sync: true
 sram_auto_group_sync: true
