@@ -15,7 +15,7 @@ Released: TBA
 -
 
 ### Changes affecting technical administrators
--
+- **Landing page customization**: improved configuration options for landing page customization
 
 ### Other changes
 - GoCommands: update to v0.12.5
@@ -51,9 +51,12 @@ git checkout development
 yoda_version: development
 ```
 
-5. If the old configuration contained an iRODS authentication scheme setting, update it to use `pam_password`. Example:
+5. Set the new landing page configurations. Example:
 ```yaml
-irods_authentication_scheme: pam_password
+landingpage_theme: "uu"
+landingpage_publisher: "Utrecht University"
+landingpage_contact_name: "Research data management support"
+landingpage_contact_url: "https://www.uu.nl/en/research/research-data-management/contact"
 ```
 
 6. It is recommended to explicitly set the Ansible interpreter path in the `group_vars` (if the Yoda environment servers all
