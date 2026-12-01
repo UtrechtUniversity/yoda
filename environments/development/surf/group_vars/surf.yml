@@ -70,6 +70,12 @@ token_database_password: test                           # Token database passwor
 token_length: 32                                        # Length of data access tokens
 token_lifetime: 72                                      # Lifetime of data access tokens (in hours)
 
+# Delay times for the asynchronous checksum calculation, replication
+# and revision creation jobs, in seconds.
+async_checksum_delay_time: 0
+async_replication_delay_time: 0
+async_revision_delay_time: 0
+
 # iRODS check tooling
 enable_irods_consistency_check: true
 enable_icat_database_checker: true

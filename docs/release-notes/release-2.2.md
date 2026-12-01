@@ -16,6 +16,11 @@ Released: TBA
 
 ### Changes affecting technical administrators
 - **Landing page customization**: improved configuration options for landing page customization
+- **Default delay times**: in Yoda v2.2.0, the default delay times of the asynchronous checksum calculation,
+  replication, and revision creation jobs have been changed from 0 to 1 hour. This reduces the risk
+  of issues due to asynchronous jobs starting to process data objects that are still being uploaded/changed.
+  If you want to set a different delay time, please use the `async_checksum_delay_time`,
+  `async_replication_delay_time` and/or `async_revision_delay_time` parameters to customize this.
 
 ### Other changes
 - GoCommands: update to v0.12.5
