@@ -271,6 +271,11 @@
     
 <ul>
   <li><strong>Landing page customization</strong>: improved configuration options for landing page customization</li>
+  <li><strong>Default delay times</strong>: in Yoda v2.2.0, the default delay times of the asynchronous checksum calculation,
+replication, and revision creation jobs have been changed from 0 to 1 hour. This reduces the risk
+of issues due to asynchronous jobs starting to process data objects that are still being uploaded/changed.
+If you want to set a different delay time, please use the <code class="language-plaintext highlighter-rouge">async_checksum_delay_time</code>,
+<code class="language-plaintext highlighter-rouge">async_replication_delay_time</code> and/or <code class="language-plaintext highlighter-rouge">async_revision_delay_time</code> parameters to customize this.</li>
 </ul>
 <h3 id="other-changes">
   
