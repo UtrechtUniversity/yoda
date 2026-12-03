@@ -21,8 +21,19 @@ Released: TBA
   of issues due to asynchronous jobs starting to process data objects that are still being uploaded/changed.
   If you want to set a different delay time, please use the `async_checksum_delay_time`,
   `async_replication_delay_time` and/or `async_revision_delay_time` parameters to customize this.
+- **iRODS protected paths**: in Yoda v2.2.0, iRODS has been upgraded to v5.1.0. And iRODS 5.1 no longer
+  stores data in the following directories: `/etc/irods`, `/var/lib/irods` (except `/var/lib/irods/Vault/`), `/var/run/irods` and the iRODS plugin directory, as they are protected
+  (see the [iRODS 5.1.0 release notes](https://docs.irods.org/5.1.0/release_notes/)).
+  Uploading data objects to a resource whose path is protected will fail. Hence, check your resource vault paths before upgrading. One way to check that no data objects use the protected path; this should return `CAT_NO_ROWS_FOUND` is that:
+   ```bash
+   iquest "%s" "select DATA_PATH where DATA_PATH like '/var/lib/irods/%' and DATA_PATH not like '/var/lib/irods/Vault/%'"
+   ```
+
+- **Development environments**: the vaults of the development environments have moved from
+  `/var/lib/irods` to `/data`. So a fresh deployment is needed; the default allinone environment with NFS enabled is not affected.
 
 ### Other changes
+- iRODS: upgrade to v5.1.0
 - GoCommands: update to v0.12.5
 - Mailpit: update to v1.35.0
 - Bad bots list: update to v2.3
