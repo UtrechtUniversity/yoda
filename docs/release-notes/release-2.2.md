@@ -22,6 +22,10 @@ Released: TBA
   If you want to set a different delay time, please use the `async_checksum_delay_time`,
   `async_replication_delay_time` and/or `async_revision_delay_time` parameters to customize this.
 
+- **Checksums of portal uploads**: the portal now has iRODS compute the checksum of an uploaded file when
+  the last chunk is closed, so uploads have a checksum as soon as they are complete. Use the
+  `yoda_portal_upload_checksum_on_close` parameter to switch this off.
+
 ### Other changes
 - GoCommands: update to v0.12.5
 - Mailpit: update to v1.34.0
