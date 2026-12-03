@@ -129,6 +129,8 @@ text_file_extensions           = '{{ text_file_extensions | join (" ") }}'
 notifications_enabled          = '{{ ["false", "true"][send_notifications|int] }}'
 pregenerated_data_dir          = '{{ yoda_rulesets_pregen_data_dir }}'
 
+licenses_with_available_icons  = '{{ licenses_with_available_icons | join(";") }}'
+
 matomo_tracking_enabled        = '{{ ["false", "true"][yoda_matomo_tracking_enabled|int] }}'
 matomo_counter_enabled         = '{{ ["false", "true"][yoda_matomo_counter_enabled|int] }}'
 matomo_server_fqdn             = '{{ yoda_matomo_server_fqdn }}'
