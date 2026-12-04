@@ -283,3 +283,6 @@ yoda_matomo_site_id: 1
 # microservice integration tests check the physical path of replicas, which is different
 # when a development environment uses NFS-based storage resources.
 enable_nfs_resource: false
+
+# List of license icon files available
+licenses_with_available_icons: ['Creative Commons Attribution 4.0 International Public License', 'Creative Commons Attribution-NoDerivs 4.0 International Public License', 'Creative Commons Attribution-NonCommercial 4.0 International Public License', 'Creative Commons Attribution-NonCommercial-NoDerivs 4.0 International Public License', 'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License', 'Creative Commons Attribution-ShareAlike 4.0 International Public License', 'Creative Commons Zero v1.0 Universal']
