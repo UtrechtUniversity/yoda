@@ -184,6 +184,7 @@ header .header-title {
 }
 .content .meta img {
     width: 80px;
+    vertical-align: text-bottom;
 }
 .content .description {
     font-family: 'Open Sans', sans-serif;
