@@ -206,26 +206,9 @@
   become: true
   ansible.builtin.command: "{{ yoda_external_user_service_python3_path }} -m venv /var/www/extuser/yoda-external-user-service/venv"
   args:
-    creates: "/var/www/extuser/yoda-external-user-service/venv/bin/activate_this.py"
+    creates: "/var/www/extuser/yoda-external-user-service/venv/bin/python3"
 
 
-- name: Ensure virtualenv is installed in Yoda EUS virtual environment
-  become_user: '{{ yoda_deployment_user }}'
-  become: true
-  ansible.builtin.pip:
-    name: virtualenv==21.15.5
-    executable: /var/www/extuser/yoda-external-user-service/venv/bin/pip3
-
-
-- name: Ensure Yoda EUS virtualenv exists
-  become_user: '{{ yoda_deployment_user }}'
-  become: true
-  ansible.builtin.command: "/var/www/extuser/yoda-external-user-service/venv/bin/python3 -m virtualenv /var/www/extuser/yoda-external-user-service/venv"
-  args:
-    creates: "/var/www/extuser/yoda-external-user-service/venv/bin/activate_this.py"
-
-
-# Upgrade pip after seeding, because virtualenv installs its own bundled pip version.
 - name: Upgrade pip in Yoda EUS virtual environment
   become_user: '{{ yoda_deployment_user }}'
   become: true
