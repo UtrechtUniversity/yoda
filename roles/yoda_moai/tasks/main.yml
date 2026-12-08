@@ -64,14 +64,6 @@
     executable: /var/www/moai/yoda-moai/venv/bin/pip3
 
 
-- name: Ensure virtualenv is installed in Yoda MOAI environment
-  become_user: '{{ yoda_moai_user }}'
-  become: true
-  ansible.builtin.pip:
-    name: virtualenv==21.15.5
-    executable: /var/www/moai/yoda-moai/venv/bin/pip3
-
-
 - name: Ensure that legacy pyoai version is no longer installed
   become_user: '{{ yoda_moai_user }}'
   become: true
