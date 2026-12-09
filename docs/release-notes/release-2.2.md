@@ -56,7 +56,7 @@ git checkout development
 yoda_version: development
 ```
 
-5. Set the new landing page configurations. Example:
+5. Set the new landing page configuration parameters. Example:
 ```yaml
 landingpage_theme: "uu"
 landingpage_publisher: "Utrecht University"
@@ -64,7 +64,13 @@ landingpage_contact_name: "Research data management support"
 landingpage_contact_url: "https://www.uu.nl/en/research/research-data-management/contact"
 ```
 
-6. It is recommended to explicitly set the Ansible interpreter path in the `group_vars` (if the Yoda environment servers all
+6. OIDC token validation has been hardened in Yoda v2.1.5 and later. As a result, contents of some existing
+variables are now used for validating tokens: `oidc_client_id`, `oidc_jwks_uri` and `oidc_jwt_issuer`
+(`sram_oidc_client_id`, `sram_oidc_jwks_uri` and `sram_oidc_jwt_issuer` for SRAM). Please check that these
+are set correctly before upgrading from a version earlier than v2.1.5; otherwise authentication might fail due
+to Yoda being unable to validate OIDC tokens.
+
+7. It is recommended to explicitly set the Ansible interpreter path in the `group_vars` (if the Yoda environment servers all
 have the same Linux distribution) or in the `host_vars` (if they have different Linux distributions) in order to prevent
 problems with Ansible using a different interpreter than expected.
 
@@ -78,31 +84,31 @@ problems with Ansible using a different interpreter than expected.
     ansible_python_interpreter: /usr/bin/python3.12
     ```
 
-7. Install all Ansible collections needed to deploy Yoda:
+8. Install all Ansible collections needed to deploy Yoda:
 ```bash
 ansible-galaxy collection install -r requirements.yml
 ```
 
-8. Run the Ansible playbook in check mode:
+9. Run the Ansible playbook in check mode:
 ```bash
 ansible-playbook -i <path-to-your-environment> playbook.yml --check
 ### EXAMPLE ###
 ansible-playbook -i /environments/development/allinone playbook.yml --check
 ```
 
-9. If the playbook has finished successfully in check mode, run the Ansible playbook normally:
+10. If the playbook has finished successfully in check mode, run the Ansible playbook normally:
 ```bash
 ansible-playbook -i <path-to-your-environment> playbook.yml
 ### EXAMPLE ###
 ansible-playbook -i /environments/development/allinone playbook.yml
 ```
 
-10. Update publication endpoints if there are published packages (DataCite, landingpages and OAI-PMH):
+11. Update publication endpoints if there are published packages (DataCite, landingpages and OAI-PMH):
 ```bash
 irule -r irods_rule_engine_plugin-irods_rule_language-instance -F /etc/irods/yoda-ruleset/tools/update-publications.r
 ```
 
-11. Manually restart Apache on all portal and WebDAV servers,
+12. Manually restart Apache on all portal and WebDAV servers,
 example:
 
     On Ubuntu:
