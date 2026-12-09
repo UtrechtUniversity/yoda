@@ -349,12 +349,19 @@ To view what files were changed from the defaults, run <code class="language-pla
     <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">yoda_version</span><span class="pi">:</span> <span class="s">development</span>
 </code></pre></div>    </div>
   </li>
-  <li>Set the new landing page configurations. Example:
+  <li>Set the new landing page configuration parameters. Example:
     <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">landingpage_theme</span><span class="pi">:</span> <span class="s2">"</span><span class="s">uu"</span>
 <span class="na">landingpage_publisher</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Utrecht</span><span class="nv"> </span><span class="s">University"</span>
 <span class="na">landingpage_contact_name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Research</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">management</span><span class="nv"> </span><span class="s">support"</span>
 <span class="na">landingpage_contact_url</span><span class="pi">:</span> <span class="s2">"</span><span class="s">https://www.uu.nl/en/research/research-data-management/contact"</span>
 </code></pre></div>    </div>
+  </li>
+  <li>
+    <p>OIDC token validation has been hardened in Yoda v2.1.5 and later. As a result, contents of some existing
+variables are now used for validating tokens: <code class="language-plaintext highlighter-rouge">oidc_client_id</code>, <code class="language-plaintext highlighter-rouge">oidc_jwks_uri</code> and <code class="language-plaintext highlighter-rouge">oidc_jwt_issuer</code>
+(<code class="language-plaintext highlighter-rouge">sram_oidc_client_id</code>, <code class="language-plaintext highlighter-rouge">sram_oidc_jwks_uri</code> and <code class="language-plaintext highlighter-rouge">sram_oidc_jwt_issuer</code> for SRAM). Please check that these
+are set correctly before upgrading from a version earlier than v2.1.5; otherwise authentication might fail due
+to Yoda being unable to validate OIDC tokens.</p>
   </li>
   <li>
     <p>It is recommended to explicitly set the Ansible interpreter path in the <code class="language-plaintext highlighter-rouge">group_vars</code> (if the Yoda environment servers all
