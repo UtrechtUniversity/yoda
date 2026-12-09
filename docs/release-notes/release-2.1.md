@@ -68,14 +68,14 @@ To view what files were changed from the defaults, run `git diff`.
 
 2. After ensuring the configurations are stored safely in another folder, reset the Yoda folder using `git stash` or when you want to delete all changes made: `git reset --hard`.
 
-3. Check out the `v2.1.4` tag of the Yoda Git repository:
+3. Check out the `v2.1.5` tag of the Yoda Git repository:
 ```bash
-git checkout v2.1.4
+git checkout v2.1.5
 ```
 
-4. Set the Yoda version to `v2.1.4` in the configuration:
+4. Set the Yoda version to `v2.1.5` in the configuration:
 ```yaml
-yoda_version: v2.1.4
+yoda_version: v2.1.5
 ```
 
 5. If the old configuration contained an iRODS authentication scheme setting, update it to use `pam_password`. Example:
@@ -94,7 +94,13 @@ landingpage_contact_name: "Research data management support"
 landingpage_contact_url: "https://www.uu.nl/en/research/research-data-management/contact"
 ```
 
-7. It is recommended to explicitly set the Ansible interpreter path in the `group_vars` (if the Yoda environment servers all
+7. OIDC token validation has been hardened in Yoda v2.1.5 and later. As a result, contents of some existing
+variables are now used for validating tokens: `oidc_client_id`, `oidc_jwks_uri` and `oidc_jwt_issuer`
+(`sram_oidc_client_id`, `sram_oidc_jwks_uri` and `sram_oidc_jwt_issuer` for SRAM). Please check that these
+are set correctly before upgrading Yoda to v2.1.5 and later; otherwise authentication might fail due
+to Yoda being unable to validate OIDC tokens.
+
+8. It is recommended to explicitly set the Ansible interpreter path in the `group_vars` (if the Yoda environment servers all
 have the same Linux distribution) or in the `host_vars` (if they have different Linux distributions) in order to prevent
 problems with Ansible using a different interpreter than expected.
 
@@ -108,31 +114,31 @@ problems with Ansible using a different interpreter than expected.
     ansible_python_interpreter: /usr/bin/python3.12
     ```
 
-8. Install all Ansible collections needed to deploy Yoda:
+9. Install all Ansible collections needed to deploy Yoda:
 ```bash
 ansible-galaxy collection install -r requirements.yml
 ```
 
-9. Run the Ansible playbook in check mode:
+10. Run the Ansible playbook in check mode:
 ```bash
 ansible-playbook -i <path-to-your-environment> playbook.yml --check
 ### EXAMPLE ###
 ansible-playbook -i /environments/development/allinone playbook.yml --check
 ```
 
-10. If the playbook has finished successfully in check mode, run the Ansible playbook normally:
+11. If the playbook has finished successfully in check mode, run the Ansible playbook normally:
 ```bash
 ansible-playbook -i <path-to-your-environment> playbook.yml
 ### EXAMPLE ###
 ansible-playbook -i /environments/development/allinone playbook.yml
 ```
 
-11. Update publication endpoints if there are published packages (DataCite, landingpages and OAI-PMH):
+12. Update publication endpoints if there are published packages (DataCite, landingpages and OAI-PMH):
 ```bash
 irule -r irods_rule_engine_plugin-irods_rule_language-instance -F /etc/irods/yoda-ruleset/tools/update-publications.r
 ```
 
-12. Manually restart Apache on all portal and WebDAV servers,
+13. Manually restart Apache on all portal and WebDAV servers,
 example:
 
     On Ubuntu:
@@ -145,17 +151,17 @@ example:
     sudo systemctl restart httpd
     ```
 
-13. Manually restart the portal application on all portal servers
+14. Manually restart the portal application on all portal servers
 ```bash
 sudo touch /var/www/yoda/yoda.wsgi /var/www/yoda/yoda_debug.wsgi
 ```
 
-14. If there are SRAM groups on the system that need to be migrated to non-SRAM groups, run the migration script. Example:
+15. If there are SRAM groups on the system that need to be migrated to non-SRAM groups, run the migration script. Example:
 ```yaml
 python3 /etc/irods/yoda-ruleset/tools/sram/sram-migration-script.py -t non-sram -l -f list-of-sram-groups.csv
 ```
 
-15. If SRAM is enabled, re-enable the SRAM syncs. Example:
+16. If SRAM is enabled, re-enable the SRAM syncs. Example:
 ```yaml
 sram_auto_external_users_co_sync: true
 sram_auto_group_sync: true
