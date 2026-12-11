@@ -23,3 +23,9 @@ Explanation: Pin added by role: irods_icat
 Package: {{ irods_prep[0] }}
 Pin: version {{ irods_prep[1] }}
 Pin-Priority: 999
+
+{% set irods_mdg = irods_mdg_package_new.split('=') %}
+Explanation: Pin added by role: irods_icat
+Package: {{ irods_mdg[0] }}
+Pin: version {{ irods_mdg[1] }}
+Pin-Priority: 999

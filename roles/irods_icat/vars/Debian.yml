@@ -12,5 +12,6 @@ irods_prep_package_new: irods-rule-engine-plugin-python=5.0.2-0+5.1.0~noble
 irods_pgp_package_new: irods-database-plugin-postgres=5.1.0-0~noble
 irods_idp_package_new: irods-rule-engine-plugin-indexing=5.0.2-0+5.1.0~noble
 irods_esp_package_new: irods-rule-engine-plugin-elasticsearch=5.0.2-0+5.1.0~noble
+irods_mdg_package_new: irods-rule-engine-plugin-metadata-guard=5.0.2-0+5.1.0~noble
 
 sqlcipher3_venv_path: /var/lib/irods/sqlcipher3-venv/lib64/python3.12/site-packages/

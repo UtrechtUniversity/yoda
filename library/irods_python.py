@@ -34,7 +34,7 @@ def main():
                 found = True
 
         if not found:
-            plugins.insert(1, {
+            plugins.insert(2, {
                 "instance_name": "irods_rule_engine_plugin-python-instance",
                 "plugin_name": "irods_rule_engine_plugin-python",
                 "plugin_specific_configuration": {}

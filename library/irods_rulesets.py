@@ -33,14 +33,14 @@ def main():
 
         # Find all rulesets in server config.
         active_rulesets = []
-        for item in server_config["plugin_configuration"]["rule_engines"][0]["plugin_specific_configuration"]["re_rulebase_set"]:
+        for item in server_config["plugin_configuration"]["rule_engines"][1]["plugin_specific_configuration"]["re_rulebase_set"]:
             active_rulesets.append(item)
 
         # Check if all rulesets are present.
         if active_rulesets != rulesets:
-            server_config["plugin_configuration"]["rule_engines"][0]["plugin_specific_configuration"]["re_rulebase_set"] = []
+            server_config["plugin_configuration"]["rule_engines"][1]["plugin_specific_configuration"]["re_rulebase_set"] = []
             for ruleset in rulesets:
-                server_config["plugin_configuration"]["rule_engines"][0]["plugin_specific_configuration"]["re_rulebase_set"].append(ruleset)
+                server_config["plugin_configuration"]["rule_engines"][1]["plugin_specific_configuration"]["re_rulebase_set"].append(ruleset)
             changed = True
 
             if not module.check_mode:

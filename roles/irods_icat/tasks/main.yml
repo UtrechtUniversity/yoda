@@ -26,6 +26,7 @@
       - "{{ irods_runtime_package_new }}"
       - "{{ irods_pgp_package_new }}"
       - "{{ irods_prep_package_new }}"
+      - "{{ irods_mdg_package_new }}"
     state: present
   when: not ansible_check_mode
 
@@ -46,6 +47,7 @@
       - "{{ irods_server_package_new }}"
       - "{{ irods_pgp_package_new }}"
       - "{{ irods_prep_package_new }}"
+      - "{{ irods_mdg_package_new }}"
       # irods-runtime package is locked by irods_runtime role instead
     state: present
   when: ansible_facts['os_family'] == 'RedHat'
@@ -386,6 +388,15 @@
   retries: 5
   delay: 10
   when: ils is failed
+
+
+- name: Ensure metadata guard plugin is configured
+  become_user: '{{ irods_service_account }}'
+  become: true
+  # noqa fqcn[action]
+  irods_metadata_guard:
+    config_path: '/etc/irods/server_config.json'
+  when: not ansible_check_mode
 
 
 - name: Ensure Python plugin is configured
