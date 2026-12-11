@@ -24,7 +24,8 @@ Released: TBA
 
 ### Other changes
 - GoCommands: update to v0.12.5
-- Mailpit: update to v1.34.0
+- Mailpit: update to v1.35.0
+- Bad bots list: update to v2.3
 
 ### Known issues
 - Deadlock in msiDataObjRepl & msiDataObjCopy when called from Python ([irods/irods_rule_engine_plugin_python#54](https://github.com/irods/irods_rule_engine_plugin_python/issues/54))
