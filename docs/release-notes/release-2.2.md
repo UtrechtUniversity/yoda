@@ -32,6 +32,10 @@ Released: TBA
 - **Development environments**: the vaults of the development environments have moved from
   `/var/lib/irods` to `/data`. So a fresh deployment is needed; the default allinone environment with NFS enabled is not affected.
 
+- **Checksums of portal uploads**: the portal now has iRODS compute the checksum of an uploaded file when
+  the last chunk is closed, so uploads have a checksum as soon as they are complete. Use the
+  `yoda_portal_upload_checksum_on_close` parameter to switch this off.
+
 ### Other changes
 - iRODS: upgrade to v5.1.0
 - GoCommands: update to v0.12.5
