@@ -35,7 +35,7 @@ Released: TBA
 ### Other changes
 - iRODS: upgrade to v5.1.0
 - GoCommands: update to v0.12.5
-- Mailpit: update to v1.35.0
+- Mailpit: update to v1.35.1
 - Bad bots list: update to v2.3
 
 ### Known issues
