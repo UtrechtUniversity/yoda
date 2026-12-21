@@ -228,6 +228,25 @@ Listen {{ yoda_davrods_port }}
     # Set the timeout to a day to permit large uploads.
     TimeOut 86400
 
+    # Security headers. Davrods only serves directory listings and file
+    # downloads, so browsers do not need to run any scripts on this domain,
+    # except for the inline script in header.html. That script is allowed by
+    # its hash only; this hash must be updated if the script changes. Compute it with:
+    #   python3 -c 'import re,sys,hashlib,base64; s=open(sys.argv[1],"rb").read(); print(base64.b64encode(hashlib.sha256(re.search(rb"<script[^>]*>(.*?)</script>",s,re.S).group(1)).digest()).decode())' header.html
+    # - The portal origin is allowed for styles, images and fonts, because the
+    #   directory listing (head.html and header.html) loads its stylesheets,
+    #   fonts and logo from the portal.
+    # - "data:" images are needed for the icons embedded in head.html.
+    # - "sandbox" prevents content served by Davrods from running in the
+    #   context of this domain (pages get a unique, opaque origin).
+    #   "allow-scripts" is needed for the header.html script (the hash in
+    #   script-src still restricts which scripts can run). "allow-downloads"
+    #   is needed, because browsers would otherwise block downloads started
+    #   from the listing.
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'sha256-4+Tru86VMsYpW4J0FIndik7YGOlm8VvoqRpXirQueRU='; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; img-src 'self' data: https://{{ yoda_portal_fqdn }}; media-src 'none'; font-src https://{{ yoda_portal_fqdn }}; connect-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; style-src 'self' 'unsafe-inline' https://{{ yoda_portal_fqdn }}; sandbox allow-scripts allow-downloads"
+    Header always set X-Frame-Options "DENY"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
     # intermediate TLS configuration
     SSLEngine               on
     SSLProtocol             all -SSLv3 -TLSv1 -TLSv1.1

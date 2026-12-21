@@ -17,6 +17,7 @@
 
 <div class="container page yoda-table">
     <p>You are viewing files in a web browser. For a better user experience we recommend that you open/map this location as a network drive using <span id="location">the complete URL</span> as location.</p>
+    <!-- In case of changes to the script below, remember to update the hashes in the the content security policy configuration in both Ansible and Docker. !-->
     <script type="text/javascript">
         document.getElementById("location").textContent = window.location.toString();
     </script>
