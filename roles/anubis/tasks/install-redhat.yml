@@ -18,4 +18,7 @@
     name: '/tmp/anubis.rpm'
     disable_gpg_check: true
     state: present
+  notify:
+    - Restart Anubis (davrods)
+    - Restart Anubis (landingpages)
   when: not ansible_check_mode

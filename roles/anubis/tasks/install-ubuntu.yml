@@ -17,4 +17,7 @@
   ansible.builtin.apt:
     deb: '/tmp/anubis.deb'
     state: present
+  notify:
+    - Restart Anubis (davrods)
+    - Restart Anubis (landingpages)
   when: not ansible_check_mode
