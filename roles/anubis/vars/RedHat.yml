@@ -2,8 +2,8 @@
 # copyright Utrecht University
 
 # Latest stable version of Anubis: https://github.com/TecharoHQ/anubis/releases
-anubis_rpm_url: https://github.com/TecharoHQ/anubis/releases/download/v1.29.0/anubis-1.29.0-1.x86_64.rpm
-anubis_rpm_checksum: sha256:c61c51446172c246a561f454be393c5652097151162fe7a383db9ce66ab2f205
+anubis_rpm_url: https://github.com/TecharoHQ/anubis/releases/download/v1.29.1/anubis-1.29.1-1.x86_64.rpm
+anubis_rpm_checksum: sha256:126b2e1d04fbff3bd8ed9d9d9a03cee7e946bfaf5f6819b4b65f2ab98dbc85f5
 
 # Davrods related
 yoda_davrods_user: apache

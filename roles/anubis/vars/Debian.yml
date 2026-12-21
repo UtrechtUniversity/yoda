@@ -2,8 +2,8 @@
 # copyright Utrecht University
 
 # Latest stable version of Anubis: https://github.com/TecharoHQ/anubis/releases
-anubis_deb_url: https://github.com/TecharoHQ/anubis/releases/download/v1.29.0/anubis_1.29.0_amd64.deb
-anubis_deb_checksum: sha256:0898b9933b89283902f4d2cda19718b9288286a38c27df5ccaa06e0e49406019
+anubis_deb_url: https://github.com/TecharoHQ/anubis/releases/download/v1.29.1/anubis_1.29.1_amd64.deb
+anubis_deb_checksum: sha256:daf114cf6c37402a7910e24144f77ab2d35b64dd1277dfeec7df4638a39890b5
 apache_module_config_dir: /etc/apache2/mods-available
 apache_module_enabled_config_dir: /etc/apache2/mods-enabled
 
