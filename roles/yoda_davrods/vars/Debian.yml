@@ -9,8 +9,8 @@ apache_service_name: apache2
 yoda_davrods_boost_package: libboost-all-dev
 yoda_davrods_jansson_package: libjansson4
 
-yoda_davrods_version: 5.1.0-1.5.4
-yoda_davrods_checksum: sha256:dbbcce4f94870b0e809001e1cbcc12721d1e07cd5875df5bb878971829c910b1
+yoda_davrods_version: 5.1.0-1.6.0
+yoda_davrods_checksum: sha256:1e698346d1efbb05e1033e179a8de71df281b0177bd96db8dbec4b73af90f32b
 
 yoda_davrods_conf_avail_dir: /etc/apache2/conf-available
 yoda_davrods_enabled_config_dir: /etc/apache2/conf-enabled
