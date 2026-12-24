@@ -9,9 +9,9 @@ apache_service_name: httpd
 yoda_davrods_boost_package: boost
 yoda_davrods_jansson_package: jansson
 
-yoda_davrods_url: https://github.com/UtrechtUniversity/davrods/releases/download/5.1.0_1.5.4/davrods-5.1.0_1.5.4-1.rpm
-yoda_davrods_version: 5.1.0-1.5.4
-yoda_davrods_checksum: sha256:ac84eaf849858c894408331c12edd5701d89dd8f2948fb64c97d8a0fb137c094
+yoda_davrods_url: https://github.com/UtrechtUniversity/davrods/releases/download/5.1.0_1.6.0/davrods-5.1.0_1.6.0-1.rpm
+yoda_davrods_version: 5.1.0-1.6.0
+yoda_davrods_checksum: sha256:002476cabc68c267013281edfab5513477d1005503ad69b72ead15d38e2011bb
 
 yoda_davrods_site_config_dir: /etc/httpd/conf.d
 yoda_davrods_config_file: davrods-vhost.conf
